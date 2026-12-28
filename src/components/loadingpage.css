@@ -1,0 +1,604 @@
+* {
+  box-sizing: border-box;
+}
+
+.loader-page {
+  width: 100vw;
+  height: 100vh;
+
+  background: #000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.loader-page--exiting {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* --------------------------------
+   Scene
+-------------------------------- */
+
+.loader-scene {
+  width: 320px;
+  height: 320px;
+
+  position: relative;
+
+  perspective: 900px;
+
+  transform-style: preserve-3d;
+}
+
+
+/* --------------------------------
+   Ambient glow
+-------------------------------- */
+
+.ambient-glow {
+  position: absolute;
+
+  width: 180px;
+  height: 180px;
+
+  left: 70px;
+  top: 70px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(70, 120, 255, 0.22),
+      rgba(160, 40, 255, 0.12),
+      transparent 70%
+    );
+
+  filter: blur(25px);
+
+  animation: ambient 4s ease-in-out infinite;
+}
+
+
+/* --------------------------------
+   Main blocks
+-------------------------------- */
+
+.block {
+  position: absolute;
+
+  width: 52px;
+  height: 52px;
+
+  border: 1px solid rgba(90, 150, 255, 0.9);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(30, 100, 255, 0.22),
+      rgba(130, 40, 255, 0.12)
+    );
+
+  box-shadow:
+    0 0 10px rgba(50, 120, 255, 0.6),
+    inset 0 0 20px rgba(70, 120, 255, 0.15);
+
+  backdrop-filter: blur(4px);
+
+  transform-style: preserve-3d;
+}
+
+
+/* Block 1 */
+
+.block-a {
+  left: 55px;
+  top: 134px;
+
+  animation:
+    blockA 4s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+
+
+/* Block 2 */
+
+.block-b {
+  right: 55px;
+  top: 134px;
+
+  animation:
+    blockB 4s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+
+
+/* Block 3 / merged block */
+
+.block-c {
+  left: 134px;
+  top: 134px;
+
+  width: 52px;
+  height: 52px;
+
+  opacity: 0;
+
+  animation:
+    blockC 4s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+
+
+/* --------------------------------
+   Core
+-------------------------------- */
+
+.core {
+  position: absolute;
+
+  left: 134px;
+  top: 134px;
+
+  width: 52px;
+  height: 52px;
+
+  border: 1px solid rgba(180, 80, 255, 0.8);
+
+  opacity: 0;
+
+  transform: scale(0.3);
+
+  animation: core 4s ease-in-out infinite;
+
+  box-shadow:
+    0 0 15px rgba(110, 50, 255, 0.7),
+    0 0 45px rgba(190, 40, 255, 0.25);
+}
+
+
+.core-inner {
+  position: absolute;
+
+  inset: 8px;
+
+  background: rgba(100, 50, 255, 0.15);
+
+  box-shadow:
+    inset 0 0 15px rgba(150, 60, 255, 0.7);
+
+  animation: coreInner 4s ease-in-out infinite;
+}
+
+
+/* --------------------------------
+   Floating blocks
+-------------------------------- */
+
+.mini-block {
+  position: absolute;
+
+  width: 12px;
+  height: 12px;
+
+  border: 1px solid rgba(80, 150, 255, 0.6);
+
+  box-shadow:
+    0 0 8px rgba(70, 130, 255, 0.5);
+
+  opacity: 0;
+}
+
+
+/* individual positions */
+
+.mini-1 {
+  left: 85px;
+  top: 80px;
+
+  animation: float1 4s ease-in-out infinite;
+}
+
+.mini-2 {
+  right: 75px;
+  top: 95px;
+
+  animation: float2 4s ease-in-out infinite;
+}
+
+.mini-3 {
+  left: 65px;
+  bottom: 85px;
+
+  animation: float3 4s ease-in-out infinite;
+}
+
+.mini-4 {
+  right: 90px;
+  bottom: 75px;
+
+  animation: float4 4s ease-in-out infinite;
+}
+
+
+/* --------------------------------
+   Block animations
+-------------------------------- */
+
+/*
+  Timeline:
+
+  0%    blocks are separated
+  25%   blocks move inward
+  45%   blocks touch
+  55%   merge
+  70%   merged block expands
+  85%   color changes
+  100% reset
+*/
+
+
+@keyframes blockA {
+
+  0% {
+    transform:
+      translateX(-15px)
+      rotateZ(-15deg)
+      scale(0.6);
+
+    border-color: #248cff;
+  }
+
+  20% {
+    transform:
+      translateX(0)
+      rotateZ(0deg)
+      scale(1);
+  }
+
+  42% {
+    transform:
+      translateX(53px)
+      rotateZ(90deg)
+      scale(1.05);
+
+    border-color: #248cff;
+  }
+
+  55% {
+    transform:
+      translateX(79px)
+      rotateZ(180deg)
+      scale(1.15);
+
+    opacity: 0;
+  }
+
+  100% {
+    transform:
+      translateX(-15px)
+      scale(0.6);
+
+    opacity: 1;
+  }
+}
+
+
+@keyframes blockB {
+
+  0% {
+    transform:
+      translateX(15px)
+      rotateZ(15deg)
+      scale(0.6);
+
+    border-color: #b82cff;
+  }
+
+  20% {
+    transform:
+      translateX(0)
+      rotateZ(0deg)
+      scale(1);
+  }
+
+  42% {
+    transform:
+      translateX(-53px)
+      rotateZ(-90deg)
+      scale(1.05);
+
+    border-color: #b82cff;
+  }
+
+  55% {
+    transform:
+      translateX(-79px)
+      rotateZ(-180deg)
+      scale(1.15);
+
+    opacity: 0;
+  }
+
+  100% {
+    transform:
+      translateX(15px)
+      scale(0.6);
+
+    opacity: 1;
+  }
+}
+
+
+@keyframes blockC {
+
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  40% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  65% {
+    opacity: 1;
+    transform: scale(1.7) rotate(45deg);
+
+    border-color: #8c32ff;
+
+    box-shadow:
+      0 0 20px #7132ff,
+      0 0 60px rgba(180, 40, 255, 0.4);
+  }
+
+  78% {
+    opacity: 1;
+    transform: scale(0.9) rotate(90deg);
+
+    border-color: #ff2cd9;
+  }
+
+  90% {
+    opacity: 0;
+    transform: scale(2.5);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+
+/* --------------------------------
+   Core animation
+-------------------------------- */
+
+@keyframes core {
+
+  0%,
+  40% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(0.8);
+  }
+
+  65% {
+    opacity: 1;
+    transform: scale(1.5) rotate(45deg);
+  }
+
+  78% {
+    opacity: 0.8;
+    transform: scale(0.8) rotate(90deg);
+  }
+
+  90% {
+    opacity: 0;
+    transform: scale(2.5);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+
+@keyframes coreInner {
+
+  0% {
+    transform: scale(0);
+  }
+
+  50% {
+    transform: scale(0);
+  }
+
+  65% {
+    transform: scale(1.2);
+  }
+
+  80% {
+    transform: scale(0.5);
+  }
+
+  100% {
+    transform: scale(0);
+  }
+}
+
+
+/* --------------------------------
+   Floating animation
+-------------------------------- */
+
+@keyframes float1 {
+
+  0%,
+  20% {
+    opacity: 0;
+    transform: translate(0, 20px) scale(0);
+  }
+
+  35% {
+    opacity: 0.8;
+  }
+
+  70% {
+    opacity: 0.4;
+    transform: translate(-30px, -25px) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50px, -45px) scale(0);
+  }
+}
+
+
+@keyframes float2 {
+
+  0%,
+  25% {
+    opacity: 0;
+    transform: translate(0, 20px) scale(0);
+  }
+
+  40% {
+    opacity: 0.8;
+  }
+
+  75% {
+    opacity: 0.4;
+    transform: translate(35px, -30px) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(55px, -55px) scale(0);
+  }
+}
+
+
+@keyframes float3 {
+
+  0%,
+  30% {
+    opacity: 0;
+    transform: translate(20px, 0) scale(0);
+  }
+
+  45% {
+    opacity: 0.7;
+  }
+
+  80% {
+    opacity: 0.3;
+    transform: translate(-30px, 25px) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50px, 40px) scale(0);
+  }
+}
+
+
+@keyframes float4 {
+
+  0%,
+  30% {
+    opacity: 0;
+    transform: translate(-20px, 0) scale(0);
+  }
+
+  45% {
+    opacity: 0.7;
+  }
+
+  80% {
+    opacity: 0.3;
+    transform: translate(35px, 25px) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(55px, 45px) scale(0);
+  }
+}
+
+
+/* --------------------------------
+   Ambient animation
+-------------------------------- */
+
+@keyframes ambient {
+
+  0% {
+    transform: scale(0.7);
+    opacity: 0.35;
+  }
+
+  50% {
+    transform: scale(1.4);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(0.7);
+    opacity: 0.35;
+  }
+}
+
+
+/* --------------------------------
+   Mobile
+-------------------------------- */
+
+@media (max-width: 600px) {
+
+  .loader-scene {
+    transform: scale(0.75);
+  }
+}
+
+
+/* --------------------------------
+   Reduced motion
+-------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .block,
+  .core,
+  .core-inner,
+  .mini-block,
+  .ambient-glow {
+    animation: none;
+  }
+}

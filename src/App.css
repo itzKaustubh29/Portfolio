@@ -1,38 +1,718 @@
-.App {
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Shared typography scale (About / Contact reference) */
+  --font-display: clamp(2.5rem, 4.5vw, 3.75rem);
+  --font-section: clamp(1.35rem, 2vw, 1.75rem);
+  --font-card-title: clamp(1.05rem, 1.1vw, 1.2rem);
+  --font-body: clamp(1rem, 1.05vw, 1.125rem);
+  --font-small: clamp(0.875rem, 0.9vw, 0.95rem);
+  --font-label: clamp(0.8rem, 0.85vw, 0.9rem);
+  --font-button: clamp(0.875rem, 0.9vw, 0.95rem);
+  --line-body: 1.7;
+  --line-tight: 1.05;
+  --color-accent: #ff6a1a;
+  --color-body: rgba(255, 255, 255, 0.88);
+  --color-muted: rgba(255, 255, 255, 0.65);
 }
 
-.App-logo {
-  height: 40vmin;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* Premium modern sans-serif stack for all UI/nav elements */
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE / legacy Edge */
+}
+
+html::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+#home,
+#about,
+#projects,
+#contact {
+  /* Fixed navbar offset for reliable scrollIntoView() positioning */
+  scroll-margin-top: 20px
+}
+
+body {
+  background-image: url("./resources/engineering_grid_background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  overflow-x: hidden;
+  color: white;
+
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* optional dark overlay for readability */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.101);
+  z-index: -1;
+}
+
+/* keeps app content above overlay */
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+.landing {
+  width: 100%;
+  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-top: 72px;
+  box-sizing: border-box;
+}
+
+/* --- Navigation Bar --- */
+.navbar {
+  width: 100%;
+  padding: 24px 40px;
+  display: flex;
+  justify-content: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.navbar .nav-list {
+  pointer-events: auto;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.nav-list {
+  display: flex;
+  gap: 2.5rem;
+  /* Flexible, robust gap spacing instead of rigid static width */
+  list-style: none;
+  background: rgba(11, 11, 15, 0.72);
+  /* Darker glassmorphic base for excellent legibility and contrast */
+  padding: 10px 32px;
+  border-radius: 30px;
+  border: 1px solid rgba(75, 63, 255, 0.18);
+  /* Extremely subtle brand purple/blue border glow */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  /* Elegant double shadow: drop shadow + ambient purple-blue outer glow */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 18px rgba(75, 63, 255, 0.12);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-list:hover {
+  border-color: rgba(75, 63, 255, 0.35);
+  /* Illuminates the border glow on hover */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 25px rgba(75, 63, 255, 0.22);
+}
+
+.nav-list li {
+  cursor: pointer;
+  padding: 6px 12px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6E7B8B;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-list li:hover {
+  color: #FF6A1A;
+  transform: translateY(-1px) scale(1.05);
+}
+
+.nav-list li.nav-active {
+  color: #FF6A1A;
+  text-shadow: 0 0 14px rgba(255, 106, 26, 0.75);
+}
+
+/* --- The Blobs (Left Column - Layer 2) --- */
+.lower {
+  background-color: rgba(76, 63, 255, 0.22);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: clamp(260px, 24vw, 400px);
+  aspect-ratio: 1 / 1;
+
+  position: absolute;
+  top: 16vh;
+  left: 4vw;
+
+  z-index: 2;
+  pointer-events: none;
+
+  /* REMOVE NORMAL BORDER */
+  border: none;
+
+  border-radius: 50% 60% 40% 70% / 55% 60% 45% 60%;
+
+  animation: morph2 20s infinite ease-in-out;
+
+  box-shadow: 0 0 80px rgba(76, 63, 255, 0.12);
+
+  transition: all 0.5s ease;
+
+  /* CUSTOM DASHED BORDER */
+  position: absolute;
+}
+
+.lower::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+
+  padding: 2px;
+
+  background: repeating-conic-gradient(
+  rgba(110, 123, 139, 0.45) 0deg 5deg,
+  transparent 5deg 8deg
+);
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+}
+
+.upper {
+  background-image: url('./resources/profile (1).jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  /* Proportional height and width relative to parent ensures perfect border margins */
+  height: 75%;
+  width: 75%;
+  border-radius: 60% 40% 55% 45% / 60% 45% 55% 40%;
+  animation: morph1 15s infinite ease-in-out;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.2), 0 12px 36px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Text Content (Middle Column - Layer 1) --- */
+.textarea {
+  color: #FF6A1A;
+  position: absolute;
+  top: 20vh;
+  /* Perfectly aligned vertically with left and right columns */
+  left: 24vw;
+  /* User-defined left coordinate for layout hierarchy */
+  height: 50vh;
+  width: 38vw;
+  /* Expanded to 38vw to balance spacing and line wrapping with the new 24vw offset */
+  /* Match the app typography used in About/Projects */
+  font-family: inherit;
+  z-index: 1;
+  /* Background behind blobs */
+  pointer-events: none;
+}
+
+.textarea * {
+  pointer-events: auto;
+  /* Re-enable pointer events for selection/interaction */
+}
+
+.textarea h1 {
+  font-size: var(--font-display);
+  font-weight: 700;
+  line-height: var(--line-tight);
+  margin-bottom: clamp(1.15rem, 2vh, 1.6rem);
+  margin-left: 6%;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.bio-text {
+  font-size: var(--font-body);
+  line-height: var(--line-body);
+  color: var(--color-body);
+  max-width: 540px;
+  margin-left: 6%;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.two {
+  margin-left: 0;
+  /* Fully left-aligned staggered text anchor */
+  max-width: 100%;
+}
+
+/* --- Project Showcase (Right Column Wrapper) --- */
+.showcase-wrapper {
+  position: absolute;
+  right: 4vw;
+  /* Balanced horizontal spacing */
+  top: 14vh;
+  /* Shifted higher to perfectly fit the heading and keep the card aligned */
+  width: 26vw;
+  /* Slimmer, refined proportion column */
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  /* Elegant gap between heading and showcase card */
+  z-index: 5;
+}
+
+.showcase-heading {
+  color: #FFFFFF;
+  font-size: var(--font-section);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  opacity: 0.95;
+}
+
+.projectshow {
+  width: 100%;
+  /* Spans full width of wrapper */
+  height: clamp(380px, 52vh, 520px);
+  /* Synchronized height with the blob container */
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: space-between;
+  padding: 2.2rem 1.8rem;
+  background: rgba(110, 123, 139, 0.12);
+  /* Translucent glassmorphism base */
+  border: 1px solid rgba(110, 123, 139, 0.2);
+  border-radius: 24px;
+  /* Crisp fixed border radius instead of oval-distorting 10% */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.projectshow:hover {
+  transform: translateY(-4px);
+  border-color: rgba(110, 123, 139, 0.35);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.img {
+  height: 58%;
+  /* Balanced height to allow clean spacing for navigation dots */
+  width: 100%;
+  /* Spans full card width within layout padding */
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: opacity 0.25s ease-in-out, transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.2;
+  /* Initial hidden opacity for smooth crossfades */
+}
+
+.img.fade-in {
+  opacity: 1;
+  /* Target crossfade opacity */
+}
+
+.projectshow:hover .img {
+  transform: scale(1.02);
+}
+
+/* --- Project Details Group --- */
+.project-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  /* Visual balance between label and dots */
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.project-label {
+  font-size: var(--font-card-title);
+  font-weight: 600;
+  color: rgba(242, 242, 242, 0.9);
+  text-align: center;
+  letter-spacing: -0.01em;
+  text-transform: capitalize;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+  transition: opacity 0.25s ease-in-out;
+  opacity: 0.2;
+}
+
+.project-label.fade-in {
+  opacity: 1;
+  /* Target crossfade opacity */
+}
+
+/* --- Carousel Navigation Dots --- */
+.carousel-dots {
+  display: flex;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 0.6rem;
+  z-index: 5;
 }
 
-.App-link {
-  color: #61dafb;
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(110, 123, 139, 0.35);
+  /* Elegant steel gray indicator */
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.dot:hover {
+  background-color: #FF6A1A;
+  /* Hover brand accent */
+  transform: scale(1.25);
+}
+
+.dot.active {
+  background-color: #FF6A1A;
+  /* Active brand color */
+  width: 24px;
+  /* Premium active-slide pill shape */
+  border-radius: 4px;
+}
+
+.projectshow button {
+  height: 48px;
+  width: 100%;
+  margin-top: 1.5rem;
+  border-radius: 14px;
+  background-color: #4B3FFF;
+  color: #FF6A1A;
+  font-size: var(--font-button);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(75, 63, 255, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.projectshow button:hover {
+  background-color: #5b50ff;
+  box-shadow: 0 8px 24px rgba(75, 63, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.projectshow button:active {
+  transform: translateY(0);
+}
+
+/* --- Morph Animations --- */
+@keyframes morph1 {
+  0% {
+    border-radius: 60% 40% 55% 45% / 60% 45% 55% 40%;
+    transform: translate(0, 0) scale(1);
   }
-  to {
-    transform: rotate(360deg);
+
+  33% {
+    border-radius: 45% 55% 60% 40% / 50% 60% 40% 55%;
+    transform: translate(20px, -10px) scale(1.03);
+  }
+
+  66% {
+    border-radius: 55% 45% 40% 60% / 60% 40% 55% 45%;
+    transform: translate(-15px, 10px) scale(0.97);
+  }
+
+  100% {
+    border-radius: 60% 40% 55% 45% / 60% 45% 55% 40%;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes morph2 {
+  0% {
+    border-radius: 50% 60% 40% 70% / 55% 60% 45% 60%;
+    transform: translate(0, 0) scale(1);
+  }
+
+  25% {
+    border-radius: 60% 40% 55% 45% / 50% 65% 35% 55%;
+    transform: translate(-15px, 10px) scale(1.05);
+  }
+
+  50% {
+    border-radius: 40% 70% 60% 45% / 60% 40% 65% 35%;
+    transform: translate(10px, -15px) scale(0.96);
+  }
+
+  75% {
+    border-radius: 55% 45% 60% 55% / 45% 55% 65% 50%;
+    transform: translate(-5px, -5px) scale(1.02);
+  }
+
+  100% {
+    border-radius: 50% 60% 40% 70% / 55% 60% 45% 60%;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+/* --- Bulletproof Viewport Responsiveness --- */
+@media (max-width: 1200px) {
+  .landing {
+    overflow-y: auto;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .navbar {
+    padding: 24px 20px;
+  }
+
+  .nav-list {
+    gap: 1.5rem;
+    padding: 8px 24px;
+  }
+
+  .lower {
+    position: relative;
+    top: 4vh;
+    left: 50%;
+    transform: translateX(-50%) !important;
+    width: clamp(240px, 35vw, 320px);
+    height: clamp(240px, 35vw, 320px);
+    margin-bottom: 4vh;
+  }
+
+  /* Morph adjustments for mobile to prevent conflicting horizontal translate values */
+  @keyframes morph2-mobile {
+    0% {
+      border-radius: 50% 60% 40% 70% / 55% 60% 45% 60%;
+      transform: translateX(-50%) scale(1);
+    }
+
+    25% {
+      border-radius: 60% 40% 55% 45% / 50% 65% 35% 55%;
+      transform: translateX(-52%) scale(1.04);
+    }
+
+    50% {
+      border-radius: 40% 70% 60% 45% / 60% 40% 65% 35%;
+      transform: translateX(-48%) scale(0.96);
+    }
+
+    75% {
+      border-radius: 55% 45% 60% 55% / 45% 55% 65% 50%;
+      transform: translateX(-49%) scale(1.02);
+    }
+
+    100% {
+      border-radius: 50% 60% 40% 70% / 55% 60% 45% 60%;
+      transform: translateX(-50%) scale(1);
+    }
+  }
+
+  .lower {
+    animation: morph2-mobile 20s infinite ease-in-out;
+  }
+
+  .textarea {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 90vw;
+    margin: 0 auto 6vh auto;
+    text-align: center;
+    height: auto;
+  }
+
+  .textarea h1 {
+    margin-left: 0;
+    font-size: 2.5rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .bio-text {
+    margin-left: 0 !important;
+    max-width: 600px;
+    margin: 0 auto 1.2rem auto;
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .two {
+    max-width: 600px;
+  }
+
+  .showcase-wrapper {
+    position: relative;
+    right: auto;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80vw;
+    max-width: 380px;
+    margin-bottom: 8vh;
+    gap: 0.8rem;
+  }
+
+  .showcase-heading {
+    font-size: clamp(1.05rem, 1.2vw, 1.35rem);
+    /* Proportional scaling down for compact viewports */
+  }
+
+  .projectshow {
+    position: relative;
+    left: auto;
+    transform: none;
+    width: 100%;
+    height: 480px;
+  }
+
+  .projectshow:hover {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-list {
+    gap: 0.8rem;
+    padding: 6px 16px;
+  }
+
+  .nav-list li {
+    font-size: 0.75rem;
+    padding: 4px 6px;
+  }
+
+  .lower {
+    width: clamp(200px, 45vw, 240px);
+    height: clamp(200px, 45vw, 240px);
+  }
+
+  .textarea {
+    width: 95vw;
+  }
+
+  .showcase-wrapper {
+    width: 90vw;
+  }
+
+  .projectshow {
+    height: 420px;
+  }
+}
+
+/* --- High-performance Circular Custom Cursor --- */
+.custom-cursor {
+  width: 20px;
+  /* 10px radius => 20px diameter */
+  height: 20px;
+  border: 2px solid #FF6A1A;
+  /* brand orange border color */
+  background-color: #4c3fff58;
+  /* Exact brand purple of the outer blob */
+  border-radius: 50%;
+  position: fixed;
+  top: -10px;
+  /* offset by radius to center perfectly */
+  left: -10px;
+  pointer-events: none;
+  /* click passes through custom element */
+  z-index: 99999;
+  /* stays on top of everything */
+  opacity: 0;
+  /* initial state, shown immediately on first move */
+  /* Uses high performance CSS variables positioned by JS mousemove listener */
+  transform: translate3d(var(--mouse-x, -100px), var(--mouse-y, -100px), 0);
+  /* Positional transform is instantaneous for zero latency, while size/color animate smoothly */
+  transition:
+    width 0.25s cubic-bezier(0.25, 1, 0.5, 1),
+    height 0.25s cubic-bezier(0.25, 1, 0.5, 1),
+    top 0.25s cubic-bezier(0.25, 1, 0.5, 1),
+    left 0.25s cubic-bezier(0.25, 1, 0.5, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    opacity 0.3s ease;
+}
+
+/* Expand & transform custom cursor on clickable/interactive items */
+.custom-cursor.cursor-hover {
+  width: 32px;
+  height: 32px;
+  top: -16px;
+  /* offset by new radius (16px) to stay perfectly centered */
+  left: -16px;
+  border-color: #FF6A1A;
+  background-color: rgba(255, 106, 26, 0.25);
+  /* brand orange glowing backdrop */
+  box-shadow: 0 0 15px rgba(255, 106, 26, 0.3);
+}
+
+/* Disable standard browser cursors on all elements for seamless custom cursor experience */
+html,
+body,
+a,
+button,
+li,
+span,
+.dot {
+  cursor: none !important;
+}
+
+/* Touchscreen and mobile devices fallback (restores standard touch cursors) */
+@media (hover: none) and (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
+  }
+
+  html,
+  body,
+  a,
+  button,
+  li,
+  span,
+  .dot {
+    cursor: auto !important;
   }
 }
