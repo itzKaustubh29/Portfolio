@@ -27,8 +27,7 @@
 html {
   scroll-behavior: smooth;
   background-color: #0b0b0f;
-  overscroll-behavior: none;
-  overflow-x: hidden;
+  overscroll-behavior-y: none;
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE / legacy Edge */
 }
@@ -69,7 +68,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  overflow-x: hidden;
+  overflow-y: auto;
   overscroll-behavior-y: none;
   color: white;
 
@@ -98,7 +97,7 @@ body::before {
 
 .App {
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .landing {
