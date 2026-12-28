@@ -26,6 +26,9 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: #0b0b0f;
+  overscroll-behavior: none;
+  overflow-x: hidden;
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE / legacy Edge */
 }
@@ -40,17 +43,22 @@ body {
   padding: 0;
   width: 100%;
   min-height: 100%;
+  background-color: #0b0b0f;
 }
 
-#home,
+#home {
+  scroll-margin-top: 0;
+}
+
 #about,
 #projects,
 #contact {
   /* Fixed navbar offset for reliable scrollIntoView() positioning */
-  scroll-margin-top: 20px
+  scroll-margin-top: 84px;
 }
 
 body {
+  background-color: #0b0b0f;
   background-image: url("./resources/engineering_grid_background.jpg");
   background-size: cover;
   background-position: center;
@@ -62,6 +70,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 
   overflow-x: hidden;
+  overscroll-behavior-y: none;
   color: white;
 
   scrollbar-width: none;
@@ -87,10 +96,15 @@ body::before {
   z-index: 1;
 }
 
+.App {
+  width: 100%;
+  overflow-x: hidden;
+}
+
 .landing {
+  position: relative;
   width: 100%;
   min-height: 100vh;
-  height: 100vh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
