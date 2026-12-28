@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#111827" />
+  <circle cx="32" cy="32" r="17.6" fill="#FF6A1A" />
+  <polygon points="28.12,16.37 28.58,7.94 35.42,7.94 35.88,16.37" fill="#FF6A1A" />
+  <polygon points="40.30,18.21 46.59,12.57 51.43,17.41 45.79,23.70" fill="#FF6A1A" />
+  <polygon points="47.63,28.12 56.06,28.58 56.06,35.42 47.63,35.88" fill="#FF6A1A" />
+  <polygon points="45.79,40.30 51.43,46.59 46.59,51.43 40.30,45.79" fill="#FF6A1A" />
+  <polygon points="35.88,47.63 35.42,56.06 28.58,56.06 28.12,47.63" fill="#FF6A1A" />
+  <polygon points="23.70,45.79 17.41,51.43 12.57,46.59 18.21,40.30" fill="#FF6A1A" />
+  <polygon points="16.37,35.88 7.94,35.42 7.94,28.58 16.37,28.12" fill="#FF6A1A" />
+  <polygon points="18.21,23.70 12.57,17.41 17.41,12.57 23.70,18.21" fill="#FF6A1A" />
+  <circle cx="32" cy="32" r="9" fill="#111827" />
+  <circle cx="32" cy="32" r="4.2" fill="#F8FAFC" />
+</svg>
