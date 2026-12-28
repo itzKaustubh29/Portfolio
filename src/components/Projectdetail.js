@@ -1,13 +1,42 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import './Projectdetail.css';
 import { getMediaSrc, isVideoMedia } from '../data/projectdetail';
 
 const ProjectDetail = ({ project }) => {
-  const initialMedia =
-    project.gallery?.[0] ?? project.video ?? project.image;
+  const gallery =
+    project.gallery?.length
+      ? project.gallery
+      : [project.video || project.image].filter(Boolean);
 
-  const [activeMedia, setActiveMedia] = useState(initialMedia);
+  const [activeIndex, setActiveIndex] = useState(0);
 
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [project.id]);
+
+  const hasMultiple = gallery.length > 1;
+
+  const goPrev = useCallback(() => {
+    if (!hasMultiple) return;
+    setActiveIndex((prev) => (prev - 1 + gallery.length) % gallery.length);
+  }, [gallery.length, hasMultiple]);
+
+  const goNext = useCallback(() => {
+    if (!hasMultiple) return;
+    setActiveIndex((prev) => (prev + 1) % gallery.length);
+  }, [gallery.length, hasMultiple]);
+
+  useEffect(() => {
+    if (!hasMultiple) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'ArrowLeft') goPrev();
+      if (e.key === 'ArrowRight') goNext();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [goPrev, goNext, hasMultiple]);
+
+  const activeMedia = gallery[activeIndex] ?? gallery[0];
   const activeSrc = getMediaSrc(activeMedia);
   const activeIsVideo = isVideoMedia(activeMedia);
   const posterSrc =
@@ -53,49 +82,83 @@ const ProjectDetail = ({ project }) => {
                 src={activeSrc}
                 controls
                 playsInline
-                preload="none"
+                preload="metadata"
                 poster={posterSrc}
                 className="main-preview-video"
               />
             ) : (
-              <img src={activeSrc} alt={project.title} loading="lazy" decoding="async" />
+              <img
+                src={activeSrc}
+                alt={`${project.title} — ${activeIndex + 1} of ${gallery.length}`}
+                loading="lazy"
+                decoding="async"
+                className={hasMultiple ? 'gallery-tappable' : ''}
+                onClick={hasMultiple ? goNext : undefined}
+                title={hasMultiple ? 'Tap or click to view next image' : undefined}
+              />
+            )}
+
+            {hasMultiple && (
+              <>
+                <button
+                  type="button"
+                  className="gallery-nav-btn gallery-nav-prev"
+                  onClick={goPrev}
+                  aria-label="Previous image"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  className="gallery-nav-btn gallery-nav-next"
+                  onClick={goNext}
+                  aria-label="Next image"
+                >
+                  ›
+                </button>
+                <span className="gallery-counter">
+                  {activeIndex + 1} / {gallery.length}
+                </span>
+              </>
             )}
           </div>
 
-          <div className="thumbnail-row">
-            {project.gallery?.map((item, index) => {
-              const src = getMediaSrc(item);
-              const isVideo = isVideoMedia(item);
-              const isActive = getMediaSrc(activeMedia) === src;
+          {hasMultiple && (
+            <div className="thumbnail-row">
+              {gallery.map((item, index) => {
+                const src = getMediaSrc(item);
+                const isVideo = isVideoMedia(item);
+                const isActive = index === activeIndex;
 
-              return (
-                <div
-                  key={`${src}-${index}`}
-                  className={`thumbnail ${isActive ? 'active-thumb' : ''} ${
-                    isVideo ? 'thumbnail-video' : ''
-                  }`}
-                  onClick={() => setActiveMedia(item)}
-                >
-                  {isVideo ? (
-                    <video
-                      src={src}
-                      muted
-                      playsInline
-                      preload="none"
-                      poster={
-                        typeof item === 'object' && item.poster
-                          ? item.poster
-                          : project.image
-                      }
-                    />
-                  ) : (
-                    <img src={src} alt="" loading="lazy" decoding="async" />
-                  )}
-                  {isVideo && <span className="thumb-play-badge">▶</span>}
-                </div>
-              );
-            })}
-          </div>
+                return (
+                  <div
+                    key={`${src}-${index}`}
+                    className={`thumbnail ${isActive ? 'active-thumb' : ''} ${
+                      isVideo ? 'thumbnail-video' : ''
+                    }`}
+                    onClick={() => setActiveIndex(index)}
+                  >
+                    {isVideo ? (
+                      <video
+                        src={src}
+                        muted
+                        playsInline
+                        preload="none"
+                        poster={
+                          typeof item === 'object' && item.poster
+                            ? item.poster
+                            : project.image
+                        }
+                      />
+                    ) : (
+                      <img src={src} alt="" loading="lazy" decoding="async" />
+                    )}
+                    {isVideo && <span className="thumb-play-badge">▶</span>}
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
 
