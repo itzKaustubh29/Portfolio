@@ -80,6 +80,9 @@ const ProjectDetail = ({ project }) => {
               <video
                 key={activeSrc}
                 src={activeSrc}
+                autoPlay
+                muted
+                loop
                 controls
                 playsInline
                 preload="metadata"
