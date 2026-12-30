@@ -8,6 +8,13 @@ import propPressure from '../resources/propeller-imported-pressure.jpg';
 import propDeformation from '../resources/propeller-total-deformation.jpg';
 import propSchematic from '../resources/propeller-workbench-schematic.png';
 
+import prop2 from '../resources/02_thrust_vs_torque.png'
+import prop3 from '../resources/03_twr_vs_fom.png'
+import prop4 from '../resources/04_stress_vs_deformation.png'
+import prop5 from '../resources/05_input_effects.png'
+import prop6 from '../resources/06_model_quality.png'
+import prop7 from '../resources/07_inputs_vs_twr.png'
+import prop8 from '../resources/08_convergence.png'
 // Fin-Tube Heat Exchanger Thermal Study
 import hxCad from '../resources/heatexchanger-cad.jpg';
 import hxMeshCloseup from '../resources/heatexchanger-mesh-closeup.jpg';
@@ -54,7 +61,7 @@ export const projectDetails = [
     tools: ['SolidWorks', 'ANSYS Fluent', 'ANSYS Mechanical', 'Python'],
     image: propOptimizedCad,
     gallery: [
-      propOptimizedCad,
+      propOptimizedCad,prop2,prop3,prop4,prop5,prop6,prop7,prop8,
       propStreamlines,
       propPressure,
       propDeformation,
